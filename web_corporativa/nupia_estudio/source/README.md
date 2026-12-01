@@ -2,6 +2,19 @@
 
 React 18 y Vite. Servidor local: http://localhost:8084.
 
+Para explorar la web con todos los ejemplos completos, ejecuta
+`04_abrir_web_corporativa.bat` desde la raiz del repositorio. Arranca la
+corporativa y las once demos del catalogo, instalando dependencias y copiando
+fuentes a `%LOCALAPPDATA%/NupiaPreview/corporativa-deps` para evitar la lentitud
+de las unidades compartidas. Ejecutalo de nuevo tras editar las fuentes para
+actualizar la copia. `npm run dev` solo arranca la corporativa.
+
+Los enlaces de ejemplos usan el host del navegador y los puertos del catalogo.
+De Puno y Letra usa 8093 para evitar el Apache local en 8082. El lanzador
+comprueba las rutas `/es` y rechaza puertos ocupados por servicios ajenos.
+Esta configuracion es una vista previa local: antes de publicar, los ejemplos
+completos necesitan sus URL de hosting y sustituir estos puertos locales.
+
 ## Recorrido comercial
 
 - Entrada fotografica con propuesta explicita: webs de boda personalizadas.
@@ -25,6 +38,42 @@ fotografias de portada y portfolio tienen un tratamiento monocromo. Los colores
 propios de cada plantilla aparecen dentro de la demo, sin recolorear la marca.
 
 ## Mantenimiento
+
+### Textos legales y preferencias
+
+Las rutas `/aviso-legal`, `/politica-de-privacidad`, `/politica-de-cookies`
+y `/condiciones-de-uso` usan `src/data/legal.ts` y `LegalPage.tsx`. El titular,
+NIF/CIF, domicilio y proveedor de alojamiento quedan marcados como PENDIENTES
+por indicacion del propietario. Completar y revisar estos datos, proveedores,
+transferencias y textos antes de publicar comercialmente. El hosting debe
+servir `index.html` para estas rutas, igual que para `/plantillas`.
+
+`CookieConsent.tsx` guarda `nupia-consent-v1` en localStorage durante un maximo
+de 180 dias. No se han instalado herramientas de analisis ni publicidad.
+Aceptar y rechazar tienen la misma presentacion. `FullscreenPreview.tsx`
+no crea iframes externos sin aceptacion y los retira al rechazar. El pie
+permite reabrir las preferencias en todas las rutas. La retirada no puede
+borrar cookies de otros dominios: se explica su eliminacion desde el navegador.
+El formulario sigue preparando un mailto, sin envio ni almacenamiento propios.
+
+Referencias consultadas el 1 de diciembre de 2026:
+- AEPD, guia de cookies: https://www.aepd.es/guias/guia-cookies.pdf
+- AEPD, identificacion al ejercer derechos: https://www.aepd.es/preguntas-frecuentes/1-tus-derechos/3-identificacion-con-dni/FAQ-0108-para-el-ejercicio-de-estos-derechos-es-necesario-facilitar-la-copia-del-dni
+- LSSI-CE, informacion del titular: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758
+
+Las fotos nuevas de servicios, preguntas y contacto se alojan localmente.
+`public/images/editorial/SOURCES.md` documenta las fuentes y la licencia Pexels,
+que permite el uso comercial gratuito con sus restricciones. No se presentan
+como imagenes de dominio publico ni como fotografias de clientes de Nupia.
+
+La coleccion muestra primero los tres niveles, marca la seleccion y separa
+prestaciones, precio y vista previa. Las miniaturas en `public/images/previews`
+son capturas WebP de los ejemplos, no imagenes generadas. Si cambia un ejemplo,
+actualiza su captura. `FullscreenPreview.tsx` comparte la vista de pantalla
+completa entre niveles y webs publicadas, con cierre visible, Escape y retorno
+del foco. `WebsiteExamples.tsx` contiene las URL de Lucia y Cesar y Adrian y
+Gema; tambien ofrece abrirlas en otra pestana. `ScrollReveal.tsx` anima la
+entrada de secciones respetando la preferencia de movimiento reducido.
 
 - Seleccion editorial: `src/data/designs.ts`.
 - Preguntas: `src/components/Questions.tsx`.

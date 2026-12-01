@@ -1,30 +1,18 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Check, Maximize2 } from "lucide-react";
 import { designs } from "../data/designs";
+import FullscreenPreview from "./FullscreenPreview";
 
 type Props = { onChoose: (design: string) => void };
-
-const Collection = ({ onChoose }: Props) => {
+const included = [
+  ["Portada e historia", "Cuenta atrás y agenda", "Preguntas frecuentes", "Una ronda de revisión"],
+  ["Todo lo esencial", "Historia y fotografías", "Confirmación de asistencia", "Diseño de la colección"],
+  ["Apertura para vuestra pareja", "Dirección visual ampliada", "Álbum y mensajes", "Tres rondas de revisión"],
+];
+export default function Collection({ onChoose }: Props) {
   const [selected, setSelected] = useState(0);
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const previewButton = useRef<HTMLButtonElement>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const design = designs[selected];
-
-  useEffect(() => {
-    if (!isPreviewOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialog.current?.showModal();
-    return () => { document.body.style.overflow = previousOverflow; };
-  }, [isPreviewOpen]);
-
-  const closePreview = () => {
-    dialog.current?.close();
-    setIsPreviewOpen(false);
-    previewButton.current?.focus({ preventScroll: true });
-  };
-
   const choose = () => {
     onChoose(design.title);
     requestAnimationFrame(() => {
@@ -32,43 +20,38 @@ const Collection = ({ onChoose }: Props) => {
       document.getElementById("contact-names")?.focus({ preventScroll: true });
     });
   };
-
-  return (
-    <section id="coleccion" className="collection" aria-labelledby="collection-title">
-      <div className="collection__intro brand-shell">
-        <p className="brand-index">02 / LA COLECCIÓN NUPIA</p>
-        <h2 id="collection-title">Elegid la experiencia<br /><em>que queréis abrir.</em></h2>
-        <p>Tres maneras de dar forma a vuestra invitación. Descubrid una boda de ejemplo y explorad cada nivel a vuestro ritmo.</p>
+  return <section id="coleccion" className="collection" aria-labelledby="collection-title">
+    <div className="collection__intro brand-shell">
+      <p className="brand-index">02 / LA COLECCIÓN NUPIA</p>
+      <h2 id="collection-title">Vuestra invitación.<br /><em>A vuestra manera.</em></h2>
+      <p>Elegid un nivel, descubrid qué incluye y abrid su ejemplo a pantalla completa. Así de sencillo.</p>
+    </div>
+    <div className="brand-shell experience-picker" role="group" aria-label="Elegir nivel de invitación">
+      {designs.map((item, index) => <button key={item.id} type="button" className="experience-option" aria-pressed={selected === index} aria-controls="selected-experience" onClick={() => setSelected(index)}>
+        <span className="experience-option__top"><span>0{index + 1} / NIVEL</span><span className="experience-option__status">{selected === index ? <><Check /> Seleccionado</> : "Ver nivel"}</span></span>
+        <span className="experience-option__name">{item.title}</span>
+        <span className="experience-option__price">{item.price}</span>
+      </button>)}
+    </div>
+    <div id="selected-experience" className="brand-shell experience-detail">
+      <div key={design.id} className="experience-copy" aria-live="polite" aria-atomic="true">
+        <p className="brand-index">VUESTRO NIVEL / 0{selected + 1}</p>
+        <h3>{design.title}</h3>
+        <p className="experience-description">{design.description}</p>
+        <div className="experience-includes"><h4>Qué incluye</h4><ul>{included[selected].map(item => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul></div>
+        <p className="experience-note">{design.detail}</p>
+        <p className="experience-price">{design.price}</p>
+        <button type="button" className="dark-button" onClick={choose}>Elegir {design.title.replace("Nupia ", "")} <ArrowUpRight aria-hidden="true" /></button>
       </div>
-      <div className="collection-stage">
-        <img key={design.id} className="collection-stage__image" src={design.image + "-1600.webp"} srcSet={design.image + "-800.webp 800w, " + design.image + "-1600.webp 1600w"} sizes="100vw" width={1672} height={941} alt={design.alt} loading="lazy" decoding="async" />
-        <div className="collection-stage__shade" aria-hidden="true" />
-        <div className="collection-stage__meta brand-shell"><span>ESTUDIO DE DISEÑO / {design.category}</span><span>0{selected + 1} / 03</span></div>
-        <div className="collection-stage__content brand-shell">
-          <div aria-live="polite"><h3>{design.title}</h3><p>{design.description}</p><p className="collection-stage__price">{design.price}</p></div>
-          <button ref={previewButton} className="light-button" type="button" onClick={() => setIsPreviewOpen(true)}>Abrir ejemplo completo <ArrowUpRight aria-hidden="true" /></button>
-        </div>
+      <div className="experience-preview">
+        <div className="preview-browser-bar"><span className="preview-browser-dots" aria-hidden="true">● ● ●</span><span>VISTA PREVIA / {design.title}</span></div>
+        <button className="preview-snapshot" type="button" onClick={() => setPreviewOpen(true)} aria-label={`Ver ${design.title} a pantalla completa`}>
+          <img key={design.id} src={`/images/previews/${design.id}.webp`} alt={`Vista previa de la web de ejemplo ${design.title}`} width={1440} height={1000} loading="lazy" />
+          <span className="preview-snapshot__action"><Maximize2 aria-hidden="true" /> Ver a pantalla completa</span>
+        </button>
+        <p className="preview-caption">Una boda de ejemplo. Abridla para explorar cada detalle.</p>
       </div>
-      <div className="collection-selector brand-shell" aria-label="Elegir ejemplo">
-        {designs.map((item, index) => (
-          <button type="button" key={item.id} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-            <span>0{index + 1}</span><span>{item.title}<small>{item.category}</small></span><ArrowUpRight aria-hidden="true" />
-          </button>
-        ))}
-      </div>
-      <div className="collection__aside brand-shell"><span>{design.detail}</span><button type="button" className="text-link" onClick={choose}>Este nivel nos encaja <ArrowUpRight aria-hidden="true" /></button></div>
-      <dialog ref={dialog} className="design-dialog design-dialog--example" aria-labelledby="example-title" onCancel={(event) => { event.preventDefault(); closePreview(); }} onClick={(event) => { if (event.target === event.currentTarget) closePreview(); }}>
-        {isPreviewOpen && <div className="design-dialog__body">
-          <div className="design-dialog__header">
-            <div><p className="brand-index">NUPIA / EJEMPLO COMPLETO</p><h3 id="example-title">{design.title}</h3></div>
-            <button type="button" className="icon-button" onClick={closePreview} aria-label="Cerrar ejemplo" title="Cerrar ejemplo"><X aria-hidden="true" /></button>
-          </div>
-          <div className="example-preview"><iframe src={design.previewUrl} title={`Ejemplo completo ${design.title}`} /></div>
-          <div className="design-dialog__footer"><p><strong>{design.price}</strong><br />{design.detail}</p><button type="button" className="dark-button" onClick={() => { closePreview(); choose(); }}>Este nivel nos encaja <ArrowUpRight aria-hidden="true" /></button></div>
-        </div>}
-      </dialog>
-    </section>
-  );
-};
-
-export default Collection;
+    </div>
+    <FullscreenPreview open={previewOpen} onClose={() => setPreviewOpen(false)} title={design.title} url={design.previewUrl} />
+  </section>;
+}

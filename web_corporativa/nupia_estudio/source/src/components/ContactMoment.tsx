@@ -54,15 +54,15 @@ const ContactMoment = ({ selectedDesign, onDesignChange }: Props) => {
     <section id="contacto" className="contact-moment" aria-labelledby="contact-title">
       <div className="contact-moment__layout brand-shell">
         <div className="contact-moment__intro">
-          <p className="brand-index">05 / EMPIEZA CON UNA CONVERSACIÓN</p>
-          <h2 id="contact-title">Ahora,<br /><em>la vuestra.</em></h2>
-          <p>Contadnos qué estáis imaginando. Una fecha, un lugar, una idea que no os quitáis de la cabeza.</p>
-          <p>Con esos primeros detalles podremos hablar de diseño, alcance y presupuesto.</p>
+          <p className="brand-index">HABLEMOS DE VUESTRA BODA</p>
+          <h2 id="contact-title">Vuestra idea.<br /><em>El primer paso.</em></h2>
+          <p>Contadnos cuándo os casáis y cómo imagináis vuestra invitación.</p>
+          <p>Os ayudaremos a elegir un diseño y concretaremos el presupuesto antes de empezar.</p>
           <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}<ArrowUpRight aria-hidden="true" /></a>
           <span className="contact-moment__note">También podéis escribirnos directamente.</span>
         </div>
         <form className="contact-sheet" onSubmit={openEmail} onChange={() => { setDraft(""); setCopyStatus(""); }}>
-          <div className="contact-sheet__topline"><span>UNA NOTA PARA NUPIA</span><span>VUESTRA BODA</span></div>
+          <div className="contact-sheet__topline"><span>VUESTRA CONSULTA</span><span>NUPIA</span></div>
           <label htmlFor="contact-names"><span>Vuestros nombres <small>(necesario)</small></span><input id="contact-names" name="names" type="text" autoComplete="name" placeholder="Marta y Diego" maxLength={100} required /></label>
           <div className="contact-sheet__split">
             <label><span>Fecha aproximada <small>(opcional)</small></span><input name="date" type="date" /></label>
@@ -70,8 +70,8 @@ const ContactMoment = ({ selectedDesign, onDesignChange }: Props) => {
           </div>
           <label><span>¿Algún diseño en mente?</span><select name="design" value={selectedDesign} onChange={(event) => onDesignChange(event.target.value)}><option value="">Nos dejamos aconsejar</option>{designs.map(design => <option key={design.id} value={design.title}>{design.title}</option>)}<option value="Tenemos otra idea">Tenemos otra idea</option></select></label>
           <label><span>Una pista sobre vuestro día <small>(opcional)</small></span><textarea name="note" rows={3} maxLength={2000} placeholder="Dónde será, cómo la imagináis, qué os gustaría que sintieran vuestros invitados…" /></label>
-          <div className="contact-sheet__action"><button className="dark-button" type="submit">Preparar nuestra consulta <ArrowUpRight aria-hidden="true" /></button><p>Se abrirá vuestro correo con el mensaje preparado. Revisadlo y enviadlo desde allí.</p></div>
-          <p className="contact-sheet__privacy">Lo que escribáis aquí no se envía ni se guarda en esta web. Solo lo recibiremos cuando enviéis el correo.</p>
+          <div className="contact-sheet__action"><button className="dark-button" type="submit">Preparar correo <ArrowUpRight aria-hidden="true" /></button><p>Se abrirá vuestro correo con el mensaje preparado. Revisadlo y enviadlo desde allí.</p></div>
+          <p className="contact-sheet__privacy">El formulario no envía ni guarda vuestros datos. Los recibiremos solo cuando enviéis el correo. Consultad nuestra <a href="/politica-de-privacidad">política de privacidad</a>.</p>
           {draft && <div className="contact-draft">
             <p role="status">Consulta preparada. Todavía no se ha enviado.</p>
             <p>Si no se abre vuestro correo, podéis copiar el mensaje:</p>

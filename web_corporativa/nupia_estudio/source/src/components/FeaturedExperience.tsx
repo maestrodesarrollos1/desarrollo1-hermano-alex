@@ -12,9 +12,9 @@ const FeaturedExperience = () => (
       </div>
     </div>
     <dl className="featured-work__notes">
-      <div><dt>Una primera emoción.</dt><dd>Una entrada con personalidad y un espacio para vuestra historia.</dd></div>
-      <div><dt>El día, en un solo lugar.</dt><dd>Fecha, horarios, ubicación y detalles prácticos, siempre a mano.</dd></div>
-      <div><dt>Un enlace para compartir.</dt><dd>Una web que los invitados abren desde el móvil, sin instalar una app.</dd></div>
+      <div><dt><img src="/images/editorial/flowers.webp" alt="Flores en una mesa de celebración al aire libre" width={800} height={600} loading="lazy" decoding="async" />Una primera emoción.</dt><dd>Una entrada con personalidad y un espacio para vuestra historia.</dd></div>
+      <div><dt><img src="/images/editorial/celebration.webp" alt="Mesa de boda preparada con flores y cristalería" width={800} height={600} loading="lazy" decoding="async" />El día, en un solo lugar.</dt><dd>Fecha, horarios, ubicación y detalles prácticos, siempre a mano.</dd></div>
+      <div><dt><img src="/images/editorial/share.webp" alt="Una persona consultando su teléfono móvil" width={800} height={600} loading="lazy" decoding="async" />Un enlace para compartir.</dt><dd>Una web que los invitados abren desde el móvil, sin instalar una app.</dd></div>
     </dl>
   </section>
 );

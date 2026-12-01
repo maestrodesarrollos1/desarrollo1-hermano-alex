@@ -21,7 +21,7 @@ const BrandHero = () => (
     </div>
 
     <div className="brand-hero__content">
-      <p className="brand-kicker">NUPIA / LA PRIMERA IMPRESIÓN DE VUESTRA BODA</p>
+      <p className="brand-kicker">LA PRIMERA IMPRESIÓN</p>
       <h1 id="hero-title">Webs de boda.<br /><em>Muy vuestras.</em></h1>
       <p>Vuestras fotos, vuestra forma de celebrar. Una invitación que emociona al abrirse y acompaña a los invitados hasta el gran día.</p>
       <a className="brand-hero__link" href="#coleccion">Descubrir los diseños <ArrowDown aria-hidden="true" /></a>

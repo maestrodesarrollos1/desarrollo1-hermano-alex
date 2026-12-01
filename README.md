@@ -18,7 +18,9 @@ En una maquina nueva, abre [01_instalar_requisitos.bat](01_instalar_requisitos.b
 - [02_abrir_plantilla.bat](02_abrir_plantilla.bat): muestra un menu y abre una invitacion concreta.
 - [03_abrir_nupia_studio.bat](03_abrir_nupia_studio.bat): abre el editor para crear y trabajar proyectos.
 
-La web corporativa se ejecuta desde `web_corporativa/nupia_estudio/source` con `npm run dev`.
+La web corporativa y sus once demos se abren con `04_abrir_web_corporativa.bat`. El lanzador instala las dependencias en una cache local y arranca todos los servidores enlazados por la coleccion. Para arrancar sin abrir el navegador: `powershell -File scripts/open-corporate.ps1`. Vuelve a ejecutar el lanzador para copiar cambios del repositorio a la vista previa.
+
+`npm run dev` desde `web_corporativa/nupia_estudio/source` arranca solo la corporativa; los ejemplos completos requieren los servidores de las plantillas.
 
 ## Fotos y color
 

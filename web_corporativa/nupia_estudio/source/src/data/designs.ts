@@ -1,3 +1,5 @@
+import { previewUrl } from "./previewUrl";
+
 export const designs = [
   {
     id: "esencia",
@@ -5,7 +7,7 @@ export const designs = [
     title: "Nupia Esencia",
     category: "CLARA / ESENCIAL",
     price: "Desde 190 € IVA incluido",
-    previewUrl: "http://127.0.0.1:8089/es",
+    previewUrl: previewUrl(8089),
     image: "/images/nupia-hero-manor",
     alt: "Finca iluminada entre árboles, demostración de la colección Esencia",
     description: "Lo imprescindible, llevado con intención.",
@@ -17,7 +19,7 @@ export const designs = [
     title: "Nupia Historia",
     category: "LUMINOSA / PERSONAL",
     price: "Desde 290 € IVA incluido",
-    previewUrl: "http://127.0.0.1:8090/es",
+    previewUrl: previewUrl(8090),
     image: "/images/rose-double-doors",
     alt: "Puertas rosadas con flores, demostración de la colección Historia",
     description: "Una historia que empieza antes de llegar.",
@@ -29,7 +31,7 @@ export const designs = [
     title: "Nupia Firma",
     category: "EDITORIAL / INMERSIVA",
     price: "Desde 490 € IVA incluido",
-    previewUrl: "http://127.0.0.1:8091/es",
+    previewUrl: previewUrl(8091),
     image: "/images/jewel-case-editorial",
     alt: "Estuche de terciopelo verde con lazo y flor blanca, demostración de la colección Firma",
     description: "Una invitación diseñada para entrar y quedarse.",
