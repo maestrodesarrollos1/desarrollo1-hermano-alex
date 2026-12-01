@@ -9,11 +9,31 @@ fuentes a `%LOCALAPPDATA%/NupiaPreview/corporativa-deps` para evitar la lentitud
 de las unidades compartidas. Ejecutalo de nuevo tras editar las fuentes para
 actualizar la copia. `npm run dev` solo arranca la corporativa.
 
-Los enlaces de ejemplos usan el host del navegador y los puertos del catalogo.
+En desarrollo, los enlaces de ejemplos usan el host del navegador y los puertos del catalogo.
 De Puno y Letra usa 8093 para evitar el Apache local en 8082. El lanzador
 comprueba las rutas `/es` y rechaza puertos ocupados por servicios ajenos.
-Esta configuracion es una vista previa local: antes de publicar, los ejemplos
-completos necesitan sus URL de hosting y sustituir estos puertos locales.
+En produccion, `npm run build` empaqueta las once demos en `dist/demos/` y
+reemplaza los puertos por rutas del mismo sitio. El script
+`scripts/build-deployment.mjs` mantiene aislados sus estilos, adapta las rutas
+de imagenes y el router al subdirectorio, y excluye PHP y datos de invitados.
+La instalacion debe incluir las dependencias de las plantillas; el lanzador
+corporativo prepara una instalacion compartida en la cache local.
+
+## Paquete de publicacion
+
+`npm run build` produce la corporativa, la coleccion, las paginas legales y las
+once demos. `npm run build:corporate` compila solo la corporativa y no sirve
+como paquete completo de publicacion. Se crean carpetas fisicas `plantillas/`,
+paginas legales y rutas de idioma de las demos para funcionar incluso sin
+reglas SPA. Se incluye `.htaccess` para hosting Apache compatible.
+
+Sube **todo el contenido de dist a la raiz publica del dominio**, no solo
+`assets/`: deben quedar `index.html`, `.htaccess`, `assets/`, `images/`,
+`fonts/`, `demos/`, `plantillas/` y las paginas legales al mismo nivel.
+Al actualizar, sustituye `index.html` y los assets junto con las carpetas
+anteriores; despues limpia la cache del hosting/CDN y del navegador.
+`assets_fixed.zip` contiene esa estructura directamente, sin carpeta `dist`
+envolvente. Las demos son vistas estaticas; no se publican sus backends PHP.
 
 ## Recorrido comercial
 
@@ -74,6 +94,11 @@ completa entre niveles y webs publicadas, con cierre visible, Escape y retorno
 del foco. `WebsiteExamples.tsx` contiene las URL de Lucia y Cesar y Adrian y
 Gema; tambien ofrece abrirlas en otra pestana. `ScrollReveal.tsx` anima la
 entrada de secciones respetando la preferencia de movimiento reducido.
+
+Debajo de la descripcion del nivel, el selector de estilo ofrece las ocho
+plantillas del catalogo. La vista completa combina la plantilla con la edicion
+elegida mediante `modelo`, y la consulta conserva nivel y estilo. El boton
+«Ver todas las colecciones» al final de la seccion enlaza a `/plantillas/`.
 
 - Seleccion editorial: `src/data/designs.ts`.
 - Preguntas: `src/components/Questions.tsx`.

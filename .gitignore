@@ -1,4 +1,5 @@
 .tools/
+/assets_fixed.zip
 **/node_modules/
 **/dist/
 **/_private/
